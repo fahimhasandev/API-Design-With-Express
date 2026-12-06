@@ -6,24 +6,33 @@ export const pool = new Pool({
 });
 
 export const initDB = async () => {
-  // NOT NULL => Constraint
-  try {
-    await pool.query(`
-      CREATE TABLE IF NOT EXISTS users(
-        id SERIAL PRIMARY KEY,
-        name VARCHAR(255),
-        email VARCHAR(255) NOT NULL, 
-        password VARCHAR(255) NOT NULL,
-        age int,
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS users(
+      id SERIAL PRIMARY KEY,
+      name VARCHAR(255),
+      email VARCHAR(255) NOT NULL,
+      password VARCHAR(255) NOT NULL,
+      age int,
 
-        is_Active BOOLEAN DEFAULT true,
+      is_Active BOOLEAN DEFAULT true,
 
-        created_at TIMESTAMP DEFAULT NOW(),
-        updated_at TIMESTAMP DEFAULT NOW()
-      )`);
+      created_at TIMESTAMP DEFAULT NOW(),
+      updated_at TIMESTAMP DEFAULT NOW()
+    )`);
 
-    console.log("Database connected");
-  } catch (error) {
-    console.log(error);
-  }
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS profile(
+      id SERIAL PRIMARY KEY,
+      user_id INT UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+
+      bio TEXT,
+      address TEXT,
+      phone VARCHAR(15),
+      gender VARCHAR(15),
+
+      created_at TIMESTAMP DEFAULT NOW(),
+      updated_at TIMESTAMP DEFAULT NOW()
+    )`);
+
+  console.log("Database connected");
 };
