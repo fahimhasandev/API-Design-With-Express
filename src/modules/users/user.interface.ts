@@ -2,5 +2,6 @@ export interface IUser {
   email: string;
   name: string;
   password: string;
-  age: number;
+  age: number | null;
+  role?: string;
 }

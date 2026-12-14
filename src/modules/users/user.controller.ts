@@ -17,8 +17,9 @@ const createUser = async (req: Request, res: Response) => {
 
 //  Get ALL Users
 const getAllUsers = async (req: Request, res: Response) => {
-  const result = await userService.getAllUserFromDB();
+  console.log("From Controller", req.user);
   try {
+    const result = await userService.getAllUserFromDB();
     res.status(200).json({
       success: true,
       message: "Get All Users",
